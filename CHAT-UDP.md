@@ -13,4 +13,14 @@ Per comprendere in dettaglio il funzionamento della trasmissione a pacchetto con
 
 # CLIENT
 Il client è gestito da un interfaccia grafica che richiamata nel main, che permette l'esecuzione del progetto.
+Nel client viene utilizzato un socket per creare la connessione nel quale sono specificate indirizzo IP e porta
+del server in ascolto. Inoltre implementiamo un datagramsocket per effettuare la comunicazione.
+Ho creato due classi ClientSend e ClientReceive per inviare e ricevere messaggi tra server e client.
+Tutto questo è gestito da un interfaccia grafica che permette di inserire un username ed il rispettivo messaggi.-
 
+
+# SERVER
+Anche nel server ho creato un socket tramite DatagramSocket ed inseriamo il numero di porta(IMPORTANTE che i numeri di porta siano tutti uguali per il corretto funzionamento).
+Dopo ho creato un pacchetto per contenere i messaggi tramite datagrampacket  passando il buffer per determinare la grandezza. Proprio per questo ho anche creato un buffer tramite l'utilizzo di byte[].
+Infine tutto è gestito da un interfaccia grafica che gestisce i messaggi che arrivo e salva indirizzo ip e username dell'utente che invia il messaggio.
+Se l'ip è nuovo il server lo salva.
